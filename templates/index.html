@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Medical Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="ecg-container">
+    <div class="ecg-line"></div>
+</div>
+
+<div class="container">
+
+    <h1>
+        <span class="heartbeat">❤️</span>
+        AI Medical Assistant
+    </h1>
+
+    <p class="subtitle">
+        Educational Healthcare Support Using Gemini AI
+    </p>
+
+    <!-- TOP BUTTONS -->
+
+    <div class="feature-badges">
+
+      <div class="feature-badges">
+
+    <button type="button" class="badge" onclick="showSection('home')">
+        🏠 Home
+    </button>
+
+    <button type="button" class="badge" onclick="showSection('about')">
+        ℹ️ About App
+    </button>
+
+    <button type="button" class="badge" onclick="showSection('tips')">
+        🩺 Health Tips
+    </button>
+
+    <button type="button" class="badge" onclick="showSection('emergency')">
+        🚑 Emergency Guide
+    </button>
+
+    <button type="button" class="badge" onclick="showSection('heart')">
+        ❤️ Heart Health
+    </button>
+
+</div>
+
+    </div>
+
+    <!-- DYNAMIC INFORMATION SECTION -->
+
+    <div id="about" class="info-section">
+
+        <h2>ℹ️ About AI Medical Assistant</h2>
+
+        <p>
+            AI Medical Assistant is an educational healthcare support
+            system powered by Gemini AI.
+        </p>
+
+        <br>
+
+        <p>
+            It helps users understand symptoms,
+            summarize medical reports,
+            and receive healthcare information
+            in simple language.
+        </p>
+
+        <br>
+
+        <ul>
+            <li>🤖 AI Symptom Analysis</li>
+            <li>📄 Medical Report Summary</li>
+            <li>🚨 Emergency Detection</li>
+            <li>🩺 Health Education</li>
+        </ul>
+
+    </div>
+
+    <div id="tips" class="info-section">
+
+        <h2>🩺 Daily Health Tips</h2>
+
+        <ul>
+            <li>💧 Drink 2–3 liters of water daily.</li>
+            <li>🥗 Eat fresh fruits and vegetables.</li>
+            <li>🏃 Exercise at least 30 minutes daily.</li>
+            <li>😴 Sleep 7–8 hours every night.</li>
+            <li>🧘 Manage stress through relaxation.</li>
+            <li>🚭 Avoid smoking and tobacco.</li>
+            <li>🍎 Reduce junk food intake.</li>
+        </ul>
+
+    </div>
+
+    <div id="emergency" class="info-section">
+
+        <h2>🚑 Emergency Warning Signs</h2>
+
+        <ul>
+            <li>⚠ Chest Pain</li>
+            <li>⚠ Difficulty Breathing</li>
+            <li>⚠ Severe Bleeding</li>
+            <li>⚠ Stroke Symptoms</li>
+            <li>⚠ Loss of Consciousness</li>
+            <li>⚠ Severe Allergic Reactions</li>
+        </ul>
+
+        <br>
+
+        <p>
+            If you experience any of these symptoms,
+            seek immediate medical attention.
+        </p>
+
+    </div>
+
+    <div id="heart" class="info-section">
+
+        <h2>❤️ Heart Health</h2>
+
+        <ul>
+            <li>❤️ Walk 30 minutes daily.</li>
+            <li>❤️ Maintain healthy body weight.</li>
+            <li>❤️ Reduce salt intake.</li>
+            <li>❤️ Check blood pressure regularly.</li>
+            <li>❤️ Avoid smoking.</li>
+            <li>❤️ Eat heart-friendly foods.</li>
+            <li>❤️ Stay physically active.</li>
+        </ul>
+
+    </div>
+
+    <!-- WELCOME SECTION -->
+<div id="home" class="info-section">
+
+    <div class="about-section">
+
+        <h2>👋 Welcome</h2>
+
+        <p>
+            This AI Medical Assistant helps users understand symptoms,
+            summarize medical reports,
+            learn health information,
+            and receive educational healthcare support.
+        </p>
+
+        <br>
+
+        <p>
+            ⚠ This application does NOT replace doctors,
+            diagnosis, treatment,
+            or emergency medical services.
+        </p>
+
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <h2>🩺 Symptom Checker</h2>
+
+        <textarea
+            name="symptoms"
+            placeholder="Example: Fever, headache, cough, stomach pain..."></textarea>
+
+        <br><br>
+
+        <h2>📄 Upload Medical Report (PDF)</h2>
+
+        <input type="file" name="report">
+
+        <button type="submit">
+            🤖 Analyze with AI
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="response">
+
+        <h2>🤖 AI Response</h2>
+
+        <br>
+
+        {{ result }}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+    <footer>
+        ⚠ Educational Purposes Only • Not a Medical Diagnosis
+    </footer>
+
+</div>
+
+<script>
+
+function showSection(sectionId)
+{
+    document.querySelectorAll('.info-section')
+        .forEach(function(section)
+        {
+            section.style.display = 'none';
+        });
+
+    document.getElementById(sectionId)
+        .style.display = 'block';
+}
+
+window.onload = function()
+{
+    showSection('home');
+};
+
+</script>
+
+</body>
+</html>
