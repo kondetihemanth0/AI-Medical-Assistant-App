@@ -1,3 +1,4 @@
+Project link : https://ai-medical-assistant-app.onrender.com. This is used of python and html and css codes
 # ❤️ AI Medical Assistant
 
 An AI-powered Medical Assistant built using **Python, Flask, HTML, CSS, and Google Gemini AI**. This application helps users understand symptoms, summarize medical reports, learn health tips, and receive educational healthcare guidance.
